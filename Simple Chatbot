@@ -1,0 +1,49 @@
+
+# Simple Chatbot using Rule-Based Pattern Matching
+
+import re
+
+def chatbot(user_input):
+
+    text = user_input.lower()
+
+    if re.search(r"\b(hello|hi|hey)\b", text):
+        return "Hello! How can I help you?"
+
+    elif re.search(r"\b(name|who are you)\b", text):
+        return "I am a simple Python chatbot."
+
+    elif re.search(r"\b(how are you)\b", text):
+        return "I am fine. Thank you!"
+
+    elif re.search(r"\b(your age|age)\b", text):
+        return "I don't have an age. I am a chatbot."
+
+    elif re.search(r"\b(time)\b", text):
+        from datetime import datetime
+        return "Current time is " + datetime.now().strftime("%H:%M:%S")
+
+    elif re.search(r"\b(help)\b", text):
+        return "You can ask me about my name, time, or how I am."
+
+    elif re.search(r"\b(bye|exit|quit)\b", text):
+        return "Goodbye! Have a nice day."
+
+    else:
+        return "Sorry, I don't understand. Please try again."
+
+
+# Main Program
+print("=== Simple Rule-Based Chatbot ===")
+print("Type 'bye' to exit.")
+
+while True:
+
+    user = input("\nYou: ")
+
+    response = chatbot(user)
+
+    print("Bot:", response)
+
+    if re.search(r"\b(bye|exit|quit)\b", user.lower()):
+        break
