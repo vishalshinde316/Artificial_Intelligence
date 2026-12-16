@@ -1,0 +1,79 @@
+
+# 8 Queens Problem using Backtracking
+
+N = 8
+
+board = [[0 for _ in range(N)] for _ in range(N)]
+
+# Check whether queen can be placed safely
+def is_safe(row, col):
+
+    # Check same column
+    for i in range(row):
+        if board[i][col] == 1:
+            return False
+
+    # Check upper left diagonal
+    i, j = row - 1, col - 1
+    while i >= 0 and j >= 0:
+        if board[i][j] == 1:
+            return False
+        i -= 1
+        j -= 1
+
+    # Check upper right diagonal
+    i, j = row - 1, col + 1
+    while i >= 0 and j < N:
+        if board[i][j] == 1:
+            return False
+        i -= 1
+        j += 1
+
+    return True
+
+
+# Backtracking Function
+def solve(row):
+
+    if row == N:
+        return True
+
+    for col in range(N):
+
+        if is_safe(row, col):
+            board[row][col] = 1
+
+            if solve(row + 1):
+                return True
+
+            # Backtrack
+            board[row][col] = 0
+
+    return False
+
+
+# Main Program
+print("=== 8 Queens Problem ===")
+
+if solve(0):
+
+    print("\nSolution Found:\n")
+
+    for row in range(N):
+        for col in range(N):
+            if board[row][col] == 1:
+                print("Q", end=" ")
+            else:
+                print("-", end=" ")
+        print()
+
+    print("\nQueen Positions:")
+
+    for row in range(N):
+        col = board[row].index(1)
+        print("Row", row + 1, "-> Column", col + 1)
+
+    print("\nAll 8 Queens placed successfully!")
+
+else:
+    print("Solution Not Found")
