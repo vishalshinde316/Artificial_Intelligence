@@ -1,0 +1,74 @@
+#BFS for Robot Path Planning
+from collections import deque
+
+# 0 = Free, 1 = Obstacle
+grid = [
+    [0, 0, 0, 1],
+    [1, 1, 0, 1],
+    [0, 0, 0, 0],
+    [0, 1, 1, 0]
+]
+
+start = (0, 0)
+goal = (3, 3)
+
+def bfs(grid, start, goal):
+    queue = deque([(start, [start])])
+    visited = {start}
+
+    while queue:
+        position, path = queue.popleft()
+
+        if position == goal:
+            return path
+
+        row, col = position
+
+        moves = [(-1, 0), (1, 0),
+                 (0, -1), (0, 1)]
+
+        for dr, dc in moves:
+            nr, nc = row + dr, col + dc
+
+            if (0 <= nr < len(grid) and
+                0 <= nc < len(grid[0]) and
+                grid[nr][nc] == 0 and
+                (nr, nc) not in visited):
+
+                visited.add((nr, nc))
+                queue.append(((nr, nc), path + [(nr, nc)]))
+
+    return None
+
+
+def display_grid(grid, path, start, goal):
+    print("\nGrid Representation:")
+
+    for r in range(len(grid)):
+        for c in range(len(grid[0])):
+            pos = (r, c)
+
+            if pos == start:
+                print("S", end=" ")
+            elif pos == goal:
+                print("G", end=" ")
+            elif pos in path:
+                print("*", end=" ")
+            elif grid[r][c] == 1:
+                print("#", end=" ")
+            else:
+                print(".", end=" ")
+        print()
+
+
+# Main Program
+print("Robot Path Planning using BFS")
+
+path = bfs(grid, start, goal)
+
+if path:
+    print("\nPath Found:", path)
+    print("Total Steps:", len(path) - 1)
+    display_grid(grid, path, start, goal)
+else:
+    print("No Path Found")
