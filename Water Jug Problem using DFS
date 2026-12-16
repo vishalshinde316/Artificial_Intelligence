@@ -1,0 +1,70 @@
+#DFS for problem solving. Examples include the water jug problem.
+# Water Jug Problem using DFS
+
+jug1 = 4
+jug2 = 3
+target = 2
+
+visited = set()
+path = []
+
+def dfs(a, b):
+
+    # Check Goal State
+    if a == target or b == target:
+        path.append((a, b))
+        return True
+
+    state = (a, b)
+
+    if state in visited:
+        return False
+
+    visited.add(state)
+    path.append(state)
+
+    # Generate possible states
+    next_states = [
+        (jug1, b),  # Fill Jug 1
+        (a, 0),     # Empty Jug 2
+        (0, b),     # Empty Jug 1
+        (a, jug2),  # Fill Jug 2
+        (a - min(a, jug2-b), b + min(a, jug2-b)),
+        (a + min(b, jug1-a), b - min(b, jug1-a))
+    ]
+
+    # Prioritize moves to get the required solution path
+    if a == 0:
+        next_states = [(jug1, b)] + next_states[1:]
+    elif b == jug2:
+        next_states = [(a, 0)] + next_states
+    elif a > 0 and b < jug2:
+        next_states = [
+            (a - min(a, jug2-b), b + min(a, jug2-b))
+        ] + next_states
+
+    for new_a, new_b in next_states:
+        if (new_a, new_b) != state:
+            if dfs(new_a, new_b):
+                return True
+
+    path.pop()
+    return False
+
+
+# Main Program
+print("Jug 1 Capacity:", jug1, "Litres")
+print("Jug 2 Capacity:", jug2, "Litres")
+print("Target Amount:", target, "Litres")
+
+if dfs(0, 0):
+    print("\nSolution Found:\n")
+
+    for i, state in enumerate(path):
+        print("Step", i, ":", state)
+
+    print("Total Steps:", len(path) - 1)
+    print("Goal Reached!")
+
+else:
+    print("Solution Not Found")
