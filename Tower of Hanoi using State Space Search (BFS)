@@ -1,0 +1,65 @@
+from collections import deque
+
+# Tower of Hanoi using BFS
+
+def solve_hanoi_bfs(n):
+
+    start = (tuple(range(n, 0, -1)), (), ())
+    goal = ((), (), tuple(range(n, 0, -1)))
+
+    queue = deque([(start, [])])
+    visited = {start}
+
+    moves = [(0, 2), (0, 1), (1, 0),
+             (1, 2), (2, 0), (2, 1)]
+
+    while queue:
+
+        state, path = queue.popleft()
+
+        if state == goal:
+            print("=== Tower of Hanoi ===")
+            print("Minimum moves:", len(path))
+
+            print("Initial: =>", start)
+
+            for disk, source, dest, new_state in path:
+                print("Move disk", disk, ": Peg",
+                      source + 1, "-> Peg", dest + 1,
+                      "=>", new_state)
+
+            return path
+
+        for i, j in moves:
+
+            if not state[i]:
+                continue
+
+            disk = state[i][-1]
+
+            if state[j] and state[j][-1] < disk:
+                continue
+
+            new_state = list(state)
+
+            new_state[i] = state[i][:-1]
+            new_state[j] = state[j] + (disk,)
+
+            new_state = tuple(new_state)
+
+            if new_state not in visited:
+
+                visited.add(new_state)
+
+                new_path = path + [
+                    (disk, i, j, new_state)
+                ]
+
+                queue.append((new_state, new_path))
+
+    print("Solution not found")
+
+
+# Main Program
+if __name__ == "__main__":
+    solve_hanoi_bfs(3)
